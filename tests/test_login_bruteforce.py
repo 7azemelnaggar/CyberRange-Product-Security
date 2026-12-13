@@ -5,7 +5,7 @@ from app import _failed
 def test_login_is_throttled_after_repeated_failures(client):
     _failed.clear()
     with client.session_transaction() as s:
-        token = s["csrf"]
+        token = s.get("csrf", "")
     for i in range(10):
         r = client.post("/login", data={"csrf_token": token, "identity": "admin", "password": f"wrong{i}"})
         assert r.status_code == 200
