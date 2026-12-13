@@ -23,9 +23,9 @@ python -m pytest -rA --continue-on-collection-errors
 
 `test_file_upload.py` errors on the baseline because it unit-tests `save_upload()`, a
 helper that only exists after the CR-006 fix; CR-006 is evidenced manually in
-`docs/FINDINGS.md` and via `docs/http/manage_new_path_traversal.rest`.
+`AGENT_CHALLENGE.md` and via `docs/http/manage_new_path_traversal.rest`.
 CR-001 is shown passing on the baseline because that revision already contained the fix;
-the original failing output is reproduced in `docs/FINDINGS.md`.
+the original failing output is reproduced in `AGENT_CHALLENGE.md`.
 
 ## Test -> finding map
 

@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run Semgrep
-        run: semgrep scan --config p/python --config p/flask app.py   # findings are reported and triaged manually (see docs/FINDINGS.md)
+        run: semgrep scan --config p/python --config p/flask app.py   # findings are reported and triaged manually (see AGENT_CHALLENGE.md)
 
   dependency-audit:
     name: pip-audit (SCA)

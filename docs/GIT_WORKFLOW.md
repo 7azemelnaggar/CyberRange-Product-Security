@@ -3,7 +3,7 @@
 Every fix follows the same flow:
 
 1. **Issue** - one GitHub Issue per finding (`[CR-0xx] title`, labels `security` + `severity:*`),
-   body links to its section in [FINDINGS.md](FINDINGS.md).
+   body links to its section in [AGENT_CHALLENGE.md](../AGENT_CHALLENGE.md).
 2. **Branch** - `fix/CR-0xx-short-name` (or `test/...` for test-only work) cut from `main`.
 3. **Failing test first** - a `test(CR-0xx): ...` commit that reproduces the bug and fails.
 4. **Fix** - a `fix(CR-0xx): ...` commit that makes it pass, with the reasoning in the message body.

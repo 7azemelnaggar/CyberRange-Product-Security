@@ -16,14 +16,14 @@ application plus the full security assessment.
 |---|---|
 | Threat model + Level 1 DFD (assets, entry points, processes, stores, flows, trust boundaries) | [docs/threat-model/THREAT_MODEL.md](docs/threat-model/THREAT_MODEL.md) |
 | Microsoft Threat Modeling Tool model, generated threats reviewed / rejected with justification, missing threats | [docs/threat-model/CyberRange.tm7](docs/threat-model/CyberRange.tm7), [TMT_TRIAGE.md](docs/threat-model/TMT_TRIAGE.md), [missing threats](docs/threat-model/THREAT_MODEL.md#6-missing-threats-not-generated-by-the-tool) |
-| Manual code review - 21 findings (>= 8, >= 4 beyond class) | [docs/FINDINGS.md](docs/FINDINGS.md) |
-| Prioritisation, attacker role, preconditions, impact, affected assets | [docs/FINDINGS.md section 1](docs/FINDINGS.md#1-prioritised-summary) and each finding |
+| Manual code review - 21 findings (>= 8, >= 4 beyond class) | [AGENT_CHALLENGE.md](AGENT_CHALLENGE.md) |
+| Prioritisation, attacker role, preconditions, impact, affected assets | [AGENT_CHALLENGE.md section 1](AGENT_CHALLENGE.md#1-prioritised-summary) and each finding |
 | Validation with reproducible evidence (all 21) | [evidence/](evidence/README.md) - before: 33 failing tests on the pre-fix app, after: all pass |
 | Fixes with branches, issues, PRs, review comments, meaningful commits | [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), `git log --graph` |
 | Regression tests | [tests/](tests/) (one file per finding) |
 | GitHub Actions on push and pull request | [.github/workflows/](.github/workflows/) |
 | Team responsibilities | [docs/TEAM.md](docs/TEAM.md) |
-| Secure Code Review Agent challenge | `AGENT_CHALLENGE.md` - **to do** (file not in this repo yet) |
+| Secure Code Review Agent challenge | [AGENT_CHALLENGE.md](AGENT_CHALLENGE.md) |
 
 ## Run locally
 
@@ -61,7 +61,7 @@ python -m pytest -v
 app.py                      fixed application
 tests/                      regression tests (one per finding)
 evidence/                   pre-fix baseline app + before/after test runs
-docs/FINDINGS.md            findings report (CR-001 .. CR-021)
+AGENT_CHALLENGE.md          findings report (CR-001 .. CR-021)
 docs/threat-model/          DFD, TMT model (.tm7) and triage
 docs/GIT_WORKFLOW.md        issue -> branch -> PR process, branch map
 scripts/                    TMT triage script, GitHub issue creation script

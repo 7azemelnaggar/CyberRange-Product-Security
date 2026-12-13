@@ -5,10 +5,10 @@ Every finding below was found by **manual code review**, then **validated agains
 local application** and turned into an automated regression test. Scanner output (Bandit,
 Semgrep, pip-audit in CI) was used only as a cross-check.
 
-* Pre-fix code: [`evidence/baseline/app.py`](../evidence/baseline/app.py) (commit `aba53d3`)
-* Before/after test runs: [`evidence/before_pytest.txt`](../evidence/before_pytest.txt) (33 failed) ->
-  [`evidence/after_pytest.txt`](../evidence/after_pytest.txt) (all passed)
-* Threat model: [`docs/threat-model/THREAT_MODEL.md`](threat-model/THREAT_MODEL.md)
+* Pre-fix code: [`evidence/baseline/app.py`](evidence/baseline/app.py) (commit `aba53d3`)
+* Before/after test runs: [`evidence/before_pytest.txt`](evidence/before_pytest.txt) (33 failed) ->
+  [`evidence/after_pytest.txt`](evidence/after_pytest.txt) (all passed)
+* Threat model: [`docs/threat-model/THREAT_MODEL.md`](docs/threat-model/THREAT_MODEL.md)
 
 Demo accounts used in the reproduction steps: `maya` / `omar` (players, teams 1 / 2),
 `sara` (author), `admin`. Run the app locally only: `python app.py` -> http://127.0.0.1:5000.
@@ -294,7 +294,7 @@ filter for players.
 | Affected assets | D3 challenges, D7 uploads, the server filesystem, players' browsers |
 | STRIDE | Tampering, Elevation of privilege |
 
-**Reproduction (baseline).** See [`docs/http/manage_new_path_traversal.rest`](http/manage_new_path_traversal.rest).
+**Reproduction (baseline).** See [`docs/http/manage_new_path_traversal.rest`](docs/http/manage_new_path_traversal.rest).
 1. Log in as `maya` (player) and POST a multipart form to `/manage/new` with a file named `../try.txt`.
 2. The challenge is created (published) and the file is written **outside** `instance/uploads`
    because `f.save(os.path.join(UPLOAD_FOLDER, f.filename))` trusts the client filename.
