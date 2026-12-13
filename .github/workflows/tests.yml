@@ -29,4 +29,11 @@ jobs:
           python -m pip install pytest
 
       - name: Run tests
-        run: python -m pytest -v
+        run: python -m pytest -v --junitxml=pytest-report.xml
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-report
+          path: pytest-report.xml
