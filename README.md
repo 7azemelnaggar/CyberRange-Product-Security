@@ -19,7 +19,7 @@ application plus the full security assessment.
 | Manual code review - 21 findings (>= 8, >= 4 beyond class) | [AGENT_CHALLENGE.md](AGENT_CHALLENGE.md) |
 | Prioritisation, attacker role, preconditions, impact, affected assets | [AGENT_CHALLENGE.md section 1](AGENT_CHALLENGE.md#1-prioritised-summary) and each finding |
 | Validation with reproducible evidence (all 21) | [evidence/](evidence/README.md) - before: 33 failing tests on the pre-fix app, after: all pass |
-| Fixes with branches, issues, PRs, review comments, meaningful commits | [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), `git log --graph` |
+| Fixes with separate branches, GitHub Issues, pull requests and meaningful commits | [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md), Issues tab (CR-001 to CR-021), `git log --graph` |
 | Regression tests | [tests/](tests/) (one file per finding) |
 | GitHub Actions on push and pull request | [.github/workflows/](.github/workflows/) |
 | Team responsibilities | [docs/TEAM.md](docs/TEAM.md) |
