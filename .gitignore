@@ -14,3 +14,10 @@ security_reports/*.html
 
 .idea/
 .vscode/
+
+# runtime data (database, uploaded challenge files)
+instance/
+
+# local virtualenv / scratch
+.venv/
+evidence/*.log
