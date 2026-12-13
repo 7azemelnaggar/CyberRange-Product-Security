@@ -35,7 +35,7 @@ foreach ($f in $findings) {
 **Severity:** $($f.Sev)
 
 Full write-up (route, attacker, preconditions, reproduction, expected vs actual, impact, STRIDE,
-severity rationale, remediation, evidence, regression test): docs/FINDINGS.md
+severity rationale, remediation, evidence, regression test): AGENT_CHALLENGE.md
 
 Fix branch: ``$($f.Branch)``
 "@
