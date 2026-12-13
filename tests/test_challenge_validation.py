@@ -8,7 +8,7 @@ def _login_author(client, test_app):
         uid = db().execute("SELECT id FROM users WHERE username='sara'").fetchone()["id"]
     with client.session_transaction() as s:
         s["user_id"] = uid
-        return s["csrf"]
+        return s.get("csrf", "")
 
 
 def _count(test_app):

@@ -8,7 +8,7 @@ def _login_as(client, test_app, username):
         uid = db().execute("SELECT id FROM users WHERE username=?", (username,)).fetchone()["id"]
     with client.session_transaction() as s:
         s["user_id"] = uid
-        return s["csrf"]
+        return s.get("csrf", "")
 
 
 def test_invite_code_guessing_is_throttled(client, test_app):

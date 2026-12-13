@@ -30,7 +30,7 @@
 def test_player_cannot_promote_themselves(client, player_user, test_app):
     with client.session_transaction() as session:
         session["user_id"] = player_user["id"]
-        csrf_token = session["csrf"]
+        csrf_token = session.get("csrf", "")
 
     response = client.post(
         "/profile",

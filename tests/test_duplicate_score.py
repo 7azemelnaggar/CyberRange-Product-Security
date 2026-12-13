@@ -42,7 +42,7 @@ def test_correct_submission_awards_score_only_once(
 ):
     with client.session_transaction() as session:
         session["user_id"] = player_user["id"]
-        csrf_token = session["csrf"]
+        csrf_token = session.get("csrf", "")
 
     first_response = client.post(
         "/submit/1",
