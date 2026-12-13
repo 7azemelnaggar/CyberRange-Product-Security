@@ -382,8 +382,12 @@ def team_detail(team_id):
 def join_team():
     team_id = request.form.get("team_id", type=int)
     code = request.form.get("invite_code", "")
+    key = f"join|{session['user_id']}"               # CR-020: cap invite-code guessing
+    if throttled(key):
+        abort(429)
     t = db().execute("SELECT * FROM teams WHERE id=?", (team_id,)).fetchone()
     if not t or not hmac.compare_digest(str(t["invite_code"] or ""), code):
+        _failed[key].append(time.time())
         flash("Invalid invite.")
         return redirect("/dashboard")
     db().execute("INSERT OR IGNORE INTO members(team_id,user_id) VALUES(?,?)", (team_id, session["user_id"]))
