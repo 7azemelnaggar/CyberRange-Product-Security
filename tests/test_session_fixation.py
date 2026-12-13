@@ -1,9 +1,7 @@
 """CR-018 regression: the session is regenerated on login (no fixation / stale role)."""
-from app import _failed
 
 
 def test_login_discards_pre_auth_session_state(client):
-    _failed.clear()
     with client.session_transaction() as s:
         s["planted"] = "attacker-value"
         s["role"] = "admin"

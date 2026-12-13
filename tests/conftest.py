@@ -44,3 +44,15 @@ def player_user(test_app, client):
         ).fetchone()
 
         return dict(user)
+
+
+@pytest.fixture(autouse=True)
+def reset_throttle():
+    """Clear the in-memory brute-force counters between tests (absent in the pre-fix baseline)."""
+    import app as app_module
+    failed = getattr(app_module, "_failed", None)
+    if failed is not None:
+        failed.clear()
+    yield
+    if failed is not None:
+        failed.clear()

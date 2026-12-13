@@ -1,0 +1,203 @@
+# BEFORE: regression suite run against evidence/baseline/app.py (pre-fix code, commit aba53d3)
+# Command: copy baseline app.py + tests/ to an empty dir; python -m pytest -rA --tb=line --continue-on-collection-errors
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: <baseline>
+plugins: platformdirs-4.14.10
+collected 43 items / 1 error
+
+tests\test_access_control.py FF                                          [  4%]
+tests\test_api_data_exposure.py FF                                       [  9%]
+tests\test_auth_security.py .                                            [ 11%]
+tests\test_challenge_validation.py FFFF.                                 [ 23%]
+tests\test_csrf.py FFF                                                   [ 30%]
+tests\test_dependencies.py ..                                            [ 34%]
+tests\test_duplicate_score.py F                                          [ 37%]
+tests\test_flag_storage.py F                                             [ 39%]
+tests\test_hardening.py FFF                                              [ 46%]
+tests\test_invite_bruteforce.py F.                                       [ 51%]
+tests\test_login_bruteforce.py F                                         [ 53%]
+tests\test_path_traversal.py F                                           [ 55%]
+tests\test_reflected_xss.py F                                            [ 58%]
+tests\test_secret_key.py FF                                              [ 62%]
+tests\test_session_fixation.py F                                         [ 65%]
+tests\test_smoke.py .                                                    [ 67%]
+tests\test_sql_injection.py ...FF                                        [ 79%]
+tests\test_ssti.py FFF                                                   [ 86%]
+tests\test_stored_xss.py FF                                              [ 90%]
+tests\test_unpublished_challenges.py FFF.                                [100%]
+
+=================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_file_upload.py __________________
+ImportError while importing test module '<baseline>\tests\test_file_upload.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_file_upload.py:9: in <module>
+    from app import save_upload
+E   ImportError: cannot import name 'save_upload' from 'app' (<baseline>\app.py)
+================================== FAILURES ===================================
+E   assert 200 == 403
+     +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+<baseline>\tests\test_access_control.py:9: assert 200 == 403
+E   assert 200 == 403
+     +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+<baseline>\tests\test_access_control.py:20: assert 200 == 403
+E   AssertionError: assert 'flag_hash' not in {'category': 'Web', 'competition_id': 1, 'description': 'Inspect how identity and session state are handled.', 'file_name': None, ...}
+<baseline>\tests\test_api_data_exposure.py:43: AssertionError: assert 'flag_hash' not in {'category': 'Web', 'competition_id': 1, 'description': 'Inspect how identity and session state are handled.', 'file_name': None, ...}
+E   assert 200 == 404
+     +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+<baseline>\tests\test_api_data_exposure.py:56: assert 200 == 404
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_challenge_validation.py:30: assert 302 == 400
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_challenge_validation.py:30: assert 302 == 400
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_challenge_validation.py:30: assert 302 == 400
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_challenge_validation.py:30: assert 302 == 400
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_csrf.py:15: assert 302 == 400
+E   assert 302 == 400
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_csrf.py:22: assert 302 == 400
+E   AssertionError: assert 302 == 405
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+     +    where <WrapperTestResponse streamed [302 FOUND]> = get('/logout')
+     +      where get = <FlaskClient <Flask 'app'>>.get
+<baseline>\tests\test_csrf.py:27: AssertionError: assert 302 == 405
+E   assert 2 == 1
+<baseline>\tests\test_duplicate_score.py:79: assert 2 == 1
+E   AssertionError: assert 'flag{cookie_crumbs}' not in ['flag{cookie_crumbs}']
+<baseline>\tests\test_flag_storage.py:11: AssertionError: assert 'flag{cookie_crumbs}' not in ['flag{cookie_crumbs}']
+E   AssertionError: assert 'debug=True' not in 'import os, ...ebug=True)\n'
+      
+      'debug=True' is contained here:
+        port=5000,debug=True)
+<baseline>\tests\test_hardening.py:8: AssertionError: assert 'debug=True' not in 'import os, ...ebug=True)\n'
+E   AssertionError: assert b'AdminPass!2026' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... \xc2\xb7 omar / OmarPass!2026 \xc2\xb7 sara / SaraPass!2026</p>\n      <a href=/register>Register</a>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... \xc2\xb7 omar / OmarPass!2026 \xc2\xb7 sara / SaraPass!2026</p>\n      <a href=/register>Register</a>\n</body></html>' = <WrapperTestResponse 1212 bytes [200 OK]>.data
+     +    where <WrapperTestResponse 1212 bytes [200 OK]> = get('/login')
+     +      where get = <FlaskClient <Flask 'app'>>.get
+<baseline>\tests\test_hardening.py:12: AssertionError: assert b'AdminPass!2026' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... \xc2\xb7 omar / OmarPass!2026 \xc2\xb7 sara / SaraPass!2026</p>\n      <a href=/register>Register</a>\n</body></html>'
+E   werkzeug.exceptions.BadRequestKeyError: 400 Bad Request: The browser (or proxy) sent a request that this server could not understand.
+D:\College\Third Level\Secure Software Develpment\Project\CyberRange\.venv\Lib\site-packages\werkzeug\datastructures\headers.py:101: werkzeug.exceptions.BadRequestKeyError: 400 Bad Request: The browser (or proxy) sent a request that this server could not understand.
+E   assert 302 == 429
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_invite_bruteforce.py:20: assert 302 == 429
+E   assert 302 == 429
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_login_bruteforce.py:11: assert 302 == 429
+E   assert 200 in (400, 403, 404)
+     +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+<baseline>\tests\test_path_traversal.py:18: assert 200 in (400, 403, 404)
+E   AssertionError: assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...ch</h1><form><input name=q value=\'<script>alert(1)</script>\'><button>Search</button></form><ul></ul>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...ch</h1><form><input name=q value=\'<script>alert(1)</script>\'><button>Search</button></form><ul></ul>\n</body></html>' = <WrapperTestResponse 965 bytes [200 OK]>.data
+<baseline>\tests\test_reflected_xss.py:26: AssertionError: assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...ch</h1><form><input name=q value=\'<script>alert(1)</script>\'><button>Search</button></form><ul></ul>\n</body></html>'
+E   assert 'cyberrange-...et-change-me' not in 'import os, ...ebug=True)\n'
+      
+      'cyberrange-dev-secret-change-me' is contained here:
+        ET_KEY", "cyberrange-dev-secret-change-me")
+        app.config["DATABASE"] = os.path.join(app.root_path, "instance", "cyberrange.sqlite")
+        app.config["UPLOAD_FOLDER"] = os.path.join(app.root_path, "instance", "uploads")
+        os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+        ...
+      
+      ...Full output truncated, use '-vv' to show
+<baseline>\tests\test_secret_key.py:12: assert 'cyberrange-...et-change-me' not in 'import os, ...ebug=True)\n'
+E   AssertionError: fallback key must not be constant
+    assert 1 == 2
+     +  where 1 = len({'cyberrange-dev-secret-change-me'})
+<baseline>\tests\test_secret_key.py:20: AssertionError: fallback key must not be constant
+E   AssertionError: assert 'planted' not in <SecureCookieSession {'planted': 'attacker-value', 'role': 'player', 'user_id': 2}>
+<baseline>\tests\test_session_fixation.py:12: AssertionError: assert 'planted' not in <SecureCookieSession {'planted': 'attacker-value', 'role': 'player', 'user_id': 2}>
+E   AssertionError: assert 'user_id' not in <SecureCookieSession {'role': 'admin', 'user_id': 1}>
+<baseline>\tests\test_sql_injection.py:44: AssertionError: assert 'user_id' not in <SecureCookieSession {'role': 'admin', 'user_id': 1}>
+E   AssertionError: Possible SQL injection: search returned all challenge titles
+    assert 4 < 4
+<baseline>\tests\test_sql_injection.py:84: AssertionError: Possible SQL injection: search returned all challenge titles
+E   AssertionError: assert b'1337' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px.../a></nav>\n\n<h1>Search</h1><form><input name=q value=\'1337\'><button>Search</button></form><ul></ul>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px.../a></nav>\n\n<h1>Search</h1><form><input name=q value=\'1337\'><button>Search</button></form><ul></ul>\n</body></html>' = <WrapperTestResponse 944 bytes [200 OK]>.data
+<baseline>\tests\test_ssti.py:9: AssertionError: assert b'1337' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px.../a></nav>\n\n<h1>Search</h1><form><input name=q value=\'1337\'><button>Search</button></form><ul></ul>\n</body></html>'
+E   AssertionError: assert b'test-only-secret-key' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...>Search</h1><form><input name=q value=\'test-only-secret-key\'><button>Search</button></form><ul></ul>\n</body></html>'
+     +  where b'test-only-secret-key' = <built-in method encode of str object at 0x000001E7C3E58070>()
+     +    where <built-in method encode of str object at 0x000001E7C3E58070> = 'test-only-secret-key'.encode
+     +  and   b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...>Search</h1><form><input name=q value=\'test-only-secret-key\'><button>Search</button></form><ul></ul>\n</body></html>' = <WrapperTestResponse 960 bytes [200 OK]>.data
+<baseline>\tests\test_ssti.py:15: AssertionError: assert b'test-only-secret-key' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...>Search</h1><form><input name=q value=\'test-only-secret-key\'><button>Search</button></form><ul></ul>\n</body></html>'
+E   AssertionError: assert (b'1337' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>')
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>' = <WrapperTestResponse 1304 bytes [200 OK]>.data
+<baseline>\tests\test_ssti.py:25: AssertionError: assert (b'1337' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>')
+E   assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...method=post action="/submit/1"><label>Flag</label><input name=flag><button>Submit flag</button></form>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...method=post action="/submit/1"><label>Flag</label><input name=flag><button>Submit flag</button></form>\n</body></html>' = <WrapperTestResponse 1179 bytes [200 OK]>.data
+<baseline>\tests\test_stored_xss.py:24: assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...method=post action="/submit/1"><label>Flag</label><input name=flag><button>Submit flag</button></form>\n</body></html>'
+E   AssertionError: assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>' = <WrapperTestResponse 1336 bytes [200 OK]>.data
+<baseline>\tests\test_stored_xss.py:53: AssertionError: assert b'<script>alert(1)</script>' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px...inter CTF</h3><div>Welcome! Read the rules before submitting flags.</div><small>By admin</small></div>\n</body></html>'
+E   AssertionError: assert 200 == 404
+     +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+     +    where <WrapperTestResponse streamed [200 OK]> = get('/challenge/3')
+     +      where get = <FlaskClient <Flask 'app'>>.get
+<baseline>\tests\test_unpublished_challenges.py:7: AssertionError: assert 200 == 404
+E   AssertionError: assert b'Team Spirit' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... points</p><p>One successful solve should count once.</p><a href=/challenge/4>Open challenge</a></div>\n</body></html>'
+     +  where b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... points</p><p>One successful solve should count once.</p><a href=/challenge/4>Open challenge</a></div>\n</body></html>' = <WrapperTestResponse 1626 bytes [200 OK]>.data
+     +    where <WrapperTestResponse 1626 bytes [200 OK]> = get('/competition/1')
+     +      where get = <FlaskClient <Flask 'app'>>.get
+<baseline>\tests\test_unpublished_challenges.py:13: AssertionError: assert b'Team Spirit' not in b'\n<!doctype html><html><head><title>CyberRange CTF</title>\n<style>\nbody{background:#101722;color:#e8eef7;font:16px... points</p><p>One successful solve should count once.</p><a href=/challenge/4>Open challenge</a></div>\n</body></html>'
+E   assert 302 == 404
+     +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+<baseline>\tests\test_unpublished_challenges.py:20: assert 302 == 404
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_auth_security.py::test_player_cannot_promote_themselves
+PASSED tests/test_challenge_validation.py::test_valid_challenge_is_created
+PASSED tests/test_dependencies.py::test_flask_is_patched
+PASSED tests/test_dependencies.py::test_werkzeug_is_patched
+PASSED tests/test_invite_bruteforce.py::test_valid_invite_still_works
+PASSED tests/test_smoke.py::test_login_page_loads
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[']
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[' OR 1=1 -- ]
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[admin' -- ]
+PASSED tests/test_unpublished_challenges.py::test_author_can_still_see_unpublished
+ERROR tests/test_file_upload.py
+FAILED tests/test_access_control.py::test_player_cannot_view_another_team - a...
+FAILED tests/test_access_control.py::test_player_cannot_view_another_team_activity
+FAILED tests/test_api_data_exposure.py::test_public_challenge_api_does_not_expose_secrets
+FAILED tests/test_api_data_exposure.py::test_unpublished_challenge_is_not_publicly_accessible
+FAILED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form0]
+FAILED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form1]
+FAILED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form2]
+FAILED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form3]
+FAILED tests/test_csrf.py::test_profile_update_without_token_rejected - asser...
+FAILED tests/test_csrf.py::test_profile_update_with_wrong_token_rejected - as...
+FAILED tests/test_csrf.py::test_logout_is_not_a_get - AssertionError: assert ...
+FAILED tests/test_duplicate_score.py::test_correct_submission_awards_score_only_once
+FAILED tests/test_flag_storage.py::test_correct_flag_not_persisted_or_exposed
+FAILED tests/test_hardening.py::test_debug_mode_disabled - AssertionError: as...
+FAILED tests/test_hardening.py::test_demo_credentials_hidden_by_default - Ass...
+FAILED tests/test_hardening.py::test_security_headers - werkzeug.exceptions.B...
+FAILED tests/test_invite_bruteforce.py::test_invite_code_guessing_is_throttled
+FAILED tests/test_login_bruteforce.py::test_login_is_throttled_after_repeated_failures
+FAILED tests/test_path_traversal.py::test_cannot_download_file_outside_upload_folder
+FAILED tests/test_reflected_xss.py::test_search_escapes_html_input - Assertio...
+FAILED tests/test_secret_key.py::test_source_has_no_hardcoded_secret - assert...
+FAILED tests/test_secret_key.py::test_secret_key_is_random_when_env_missing
+FAILED tests/test_session_fixation.py::test_login_discards_pre_auth_session_state
+FAILED tests/test_sql_injection.py::test_login_union_injection_cannot_forge_a_user
+FAILED tests/test_sql_injection.py::test_search_does_not_return_all_challenges
+FAILED tests/test_ssti.py::test_search_query_is_not_evaluated - AssertionErro...
+FAILED tests/test_ssti.py::test_search_cannot_reach_config - AssertionError: ...
+FAILED tests/test_ssti.py::test_announcement_body_is_not_evaluated - Assertio...
+FAILED tests/test_stored_xss.py::test_challenge_description_is_html_escaped
+FAILED tests/test_stored_xss.py::test_dashboard_escapes_stored_announcement
+FAILED tests/test_unpublished_challenges.py::test_player_cannot_open_unpublished_challenge
+FAILED tests/test_unpublished_challenges.py::test_unpublished_not_listed_or_searchable
+FAILED tests/test_unpublished_challenges.py::test_player_cannot_submit_to_unpublished
+=================== 33 failed, 10 passed, 1 error in 48.62s ===================
