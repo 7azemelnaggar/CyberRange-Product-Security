@@ -1,15 +1,20 @@
 # Remediation workflow (Git / GitHub)
 
-Every fix follows the same flow:
+Fixes follow this flow:
 
 1. **Issue** - one GitHub Issue per finding (`[CR-0xx] title`, labels `security` + `severity:*`),
    body links to its section in [AGENT_CHALLENGE.md](../AGENT_CHALLENGE.md).
 2. **Branch** - `fix/CR-0xx-short-name` (or `test/...` for test-only work) cut from `main`.
 3. **Failing test first** - a `test(CR-0xx): ...` commit that reproduces the bug and fails.
 4. **Fix** - a `fix(CR-0xx): ...` commit that makes it pass, with the reasoning in the message body.
-5. **Pull request** - into `main`; CI (`tests.yml`, `security-ci.yml`) must be green; at least one
-   teammate reviews and leaves review comments; merge with a merge commit (`--no-ff`) so the branch
-   stays visible in history; the PR closes the Issue (`Fixes #n`).
+5. **Merge** - into `main` with a merge commit (`--no-ff`) so the branch stays visible in history,
+   after CI (`tests.yml`, `security-ci.yml`) is green.
+
+**How this was applied.** CR-001, CR-002/CR-011 and CR-004 went through pull requests
+#1-#3 in the team's original repository (`Alysalem25/CyberRange`). The later branches
+(CR-019 to CR-021, the extra regression tests, evidence and documentation) were merged
+directly with `--no-ff` merge commits rather than through pull requests, and no formal PR
+review comments were recorded. Each finding is tracked as a GitHub Issue in this repository.
 
 ## Branch -> finding map
 
