@@ -214,6 +214,7 @@ def get_visible_challenge(challenge_id):
     return c
 
 
+MIN_POINTS, MAX_POINTS = 1, 1000                    # CR-021: sane scoring bounds
 PUBLIC_CHALLENGE_FIELDS = ("id", "competition_id", "title", "category", "description", "points", "hint", "file_name")
 
 
@@ -467,13 +468,19 @@ def save_upload(f):
 @role_required("admin", "author")                      # restored authorization check
 def new_challenge():
     if request.method == "POST":
+        # CR-021: validate before touching the filesystem or the database.
+        title = request.form.get("title", "").strip()
+        flag = request.form.get("flag", "").strip()
+        points = request.form.get("points", 100, type=int)
+        if not (1 <= len(title) <= 120) or not (1 <= len(flag) <= 200) \
+                or points is None or not (MIN_POINTS <= points <= MAX_POINTS):
+            abort(400, f"Title and flag are required; points must be {MIN_POINTS}-{MAX_POINTS}.")
         f = request.files.get("file")
         filename = save_upload(f) if f and f.filename else None
         db().execute("""INSERT INTO challenges(competition_id,title,category,description,points,flag_hash,hint,file_name,is_published)
           VALUES(1,?,?,?,?,?,?,?,1)""",
-                     (request.form.get("title"), request.form.get("category"), request.form.get("description"),
-                      request.form.get("points", 100, type=int), generate_password_hash(request.form.get("flag", "")),
-                      request.form.get("hint"), filename))
+                     (title, request.form.get("category", "")[:60], request.form.get("description", "")[:5000],
+                      points, generate_password_hash(flag), request.form.get("hint", "")[:1000], filename))
         db().commit()
         return redirect("/manage")
     return page("""<h1>New challenge</h1><form method=post enctype=multipart/form-data>
