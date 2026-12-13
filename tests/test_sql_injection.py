@@ -7,22 +7,39 @@ import pytest
     [
         "'",
         "' OR 1=1 -- ",
+        "admin' -- ",
     ],
 )
 def test_login_rejects_sql_injection_payloads(client, payload):
+    with client.session_transaction() as session:
+        token = session.get("csrf", "")
     response = client.post(
         "/login",
         data={
+            "csrf_token": token,
             "identity": payload,
             "password": "DefinitelyWrongPassword123!",
         },
         follow_redirects=True,
     )
 
-    # Malformed SQL must not crash the application.
-    assert response.status_code != 500
+    # The request must be processed (not rejected by CSRF, not crash) and fail cleanly.
+    assert response.status_code == 200
+    assert b"Invalid credentials" in response.data
 
     # An invalid identity and password must not authenticate anyone.
+    with client.session_transaction() as session:
+        assert "user_id" not in session
+
+
+def test_login_union_injection_cannot_forge_a_user(client):
+    """CR-011: a UNION row carrying an attacker-chosen hash must not authenticate."""
+    from werkzeug.security import generate_password_hash
+    forged = generate_password_hash("attacker-pass")
+    payload = f"x' UNION SELECT 1,'admin','a@b','{forged}','admin' -- "
+    with client.session_transaction() as session:
+        token = session.get("csrf", "")
+    client.post("/login", data={"csrf_token": token, "identity": payload, "password": "attacker-pass"})
     with client.session_transaction() as session:
         assert "user_id" not in session
 

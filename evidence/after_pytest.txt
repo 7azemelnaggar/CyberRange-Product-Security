@@ -1,0 +1,80 @@
+# AFTER: regression suite run against the fixed app.py on main
+# Command: python -m pytest -rA --tb=line
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\College\Third Level\Secure Software Develpment\Project\CyberRange
+plugins: platformdirs-4.14.10
+collected 46 items
+
+tests\test_access_control.py ..                                          [  4%]
+tests\test_api_data_exposure.py ..                                       [  8%]
+tests\test_auth_security.py .                                            [ 10%]
+tests\test_challenge_validation.py .....                                 [ 21%]
+tests\test_csrf.py ...                                                   [ 28%]
+tests\test_dependencies.py ..                                            [ 32%]
+tests\test_duplicate_score.py .                                          [ 34%]
+tests\test_file_upload.py ...                                            [ 41%]
+tests\test_flag_storage.py .                                             [ 43%]
+tests\test_hardening.py ...                                              [ 50%]
+tests\test_invite_bruteforce.py ..                                       [ 54%]
+tests\test_login_bruteforce.py .                                         [ 56%]
+tests\test_path_traversal.py .                                           [ 58%]
+tests\test_reflected_xss.py .                                            [ 60%]
+tests\test_secret_key.py ..                                              [ 65%]
+tests\test_session_fixation.py .                                         [ 67%]
+tests\test_smoke.py .                                                    [ 69%]
+tests\test_sql_injection.py .....                                        [ 80%]
+tests\test_ssti.py ...                                                   [ 86%]
+tests\test_stored_xss.py ..                                              [ 91%]
+tests\test_unpublished_challenges.py ....                                [100%]
+
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED tests/test_access_control.py::test_player_cannot_view_another_team
+PASSED tests/test_access_control.py::test_player_cannot_view_another_team_activity
+PASSED tests/test_api_data_exposure.py::test_public_challenge_api_does_not_expose_secrets
+PASSED tests/test_api_data_exposure.py::test_unpublished_challenge_is_not_publicly_accessible
+PASSED tests/test_auth_security.py::test_player_cannot_promote_themselves
+PASSED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form0]
+PASSED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form1]
+PASSED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form2]
+PASSED tests/test_challenge_validation.py::test_invalid_challenge_is_rejected[form3]
+PASSED tests/test_challenge_validation.py::test_valid_challenge_is_created
+PASSED tests/test_csrf.py::test_profile_update_without_token_rejected
+PASSED tests/test_csrf.py::test_profile_update_with_wrong_token_rejected
+PASSED tests/test_csrf.py::test_logout_is_not_a_get
+PASSED tests/test_dependencies.py::test_flask_is_patched
+PASSED tests/test_dependencies.py::test_werkzeug_is_patched
+PASSED tests/test_duplicate_score.py::test_correct_submission_awards_score_only_once
+PASSED tests/test_file_upload.py::test_save_upload_rejects_disallowed_extension
+PASSED tests/test_file_upload.py::test_save_upload_sanitizes_filename
+PASSED tests/test_file_upload.py::test_save_upload_generates_unique_stored_names
+PASSED tests/test_flag_storage.py::test_correct_flag_not_persisted_or_exposed
+PASSED tests/test_hardening.py::test_debug_mode_disabled
+PASSED tests/test_hardening.py::test_demo_credentials_hidden_by_default
+PASSED tests/test_hardening.py::test_security_headers
+PASSED tests/test_invite_bruteforce.py::test_invite_code_guessing_is_throttled
+PASSED tests/test_invite_bruteforce.py::test_valid_invite_still_works
+PASSED tests/test_login_bruteforce.py::test_login_is_throttled_after_repeated_failures
+PASSED tests/test_path_traversal.py::test_cannot_download_file_outside_upload_folder
+PASSED tests/test_reflected_xss.py::test_search_escapes_html_input
+PASSED tests/test_secret_key.py::test_source_has_no_hardcoded_secret
+PASSED tests/test_secret_key.py::test_secret_key_is_random_when_env_missing
+PASSED tests/test_session_fixation.py::test_login_discards_pre_auth_session_state
+PASSED tests/test_smoke.py::test_login_page_loads
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[']
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[' OR 1=1 -- ]
+PASSED tests/test_sql_injection.py::test_login_rejects_sql_injection_payloads[admin' -- ]
+PASSED tests/test_sql_injection.py::test_login_union_injection_cannot_forge_a_user
+PASSED tests/test_sql_injection.py::test_search_does_not_return_all_challenges
+PASSED tests/test_ssti.py::test_search_query_is_not_evaluated
+PASSED tests/test_ssti.py::test_search_cannot_reach_config
+PASSED tests/test_ssti.py::test_announcement_body_is_not_evaluated
+PASSED tests/test_stored_xss.py::test_challenge_description_is_html_escaped
+PASSED tests/test_stored_xss.py::test_dashboard_escapes_stored_announcement
+PASSED tests/test_unpublished_challenges.py::test_player_cannot_open_unpublished_challenge
+PASSED tests/test_unpublished_challenges.py::test_unpublished_not_listed_or_searchable
+PASSED tests/test_unpublished_challenges.py::test_player_cannot_submit_to_unpublished
+PASSED tests/test_unpublished_challenges.py::test_author_can_still_see_unpublished
+============================= 46 passed in 44.40s =============================
